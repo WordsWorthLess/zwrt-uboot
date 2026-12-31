@@ -6,6 +6,7 @@ import os
 import struct
 import sys
 import zlib
+import json
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
