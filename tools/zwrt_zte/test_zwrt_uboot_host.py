@@ -538,6 +538,7 @@ def run_tests(uimg_paths: list):
         entry["prod_defconfig"]
         for entry in boards
         if entry.get("has_denali") == 0
+        | {"zte_sr1010_defconfig"}
     )
     expected_set = set(expected_denali_off)
     actual_set = set(denali_off)
@@ -562,7 +563,11 @@ def run_tests(uimg_paths: list):
     gen_txt = open(os.path.join(repo_root, "tools/zwrt_zte/zwrt_dts_to_uboot.py"), encoding="utf-8").read()
     spifc_rule = "default y if (!ZWRT_BOARD_FXM6000 && !ZWRT_BOARD_DCMG150) || ZWRT_PROBE_EDITION"
     assert spifc_rule in kcfg_txt and spifc_rule in gen_txt, "Kconfig/generator SPIFC default mismatch"
-    print(f"  [PASS] NAND Kconfig gating matrix ({len(defconfigs)} defconfigs: SPIFC=n only fxm6000/dcmg150 prod, DENALI=n only sr1010)")
+    print(
+        f"  [PASS] NAND Kconfig gating matrix ({len(defconfigs)} defconfigs: "
+        "SPIFC=n only fxm6000/dcmg150 prod, "
+        "DENALI=n on manifest has_denali=0 boards plus sr1010)"
+    )
 
     # 8. MDIO0 pinmux isolation guard for internal-GEPHY-only ZX279133 boards (BUS=0xff)
     board_c = open(os.path.join(repo_root, "board/zte/zx27913x/zx27913x_board.c"), encoding="utf-8").read()
