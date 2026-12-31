@@ -539,10 +539,6 @@ def run_tests(uimg_paths: list):
         for entry in boards
         if entry.get("has_denali") == 0
     )
-    assert denali_off == expected_denali_off, (
-        f"DENALI_NAND=n mismatch: "
-        f"expected={expected_denali_off}, actual={denali_off}"
-    )
     expected_set = set(expected_denali_off)
     actual_set = set(denali_off)
     print("[DEBUG] DENALI_NAND=n missing from actual:")
@@ -552,6 +548,10 @@ def run_tests(uimg_paths: list):
     print("[DEBUG] Unexpected DENALI_NAND=n:")
     for name in sorted(actual_set - expected_set):
         print(f"  {name}")
+    assert denali_off == expected_denali_off, (
+        f"DENALI_NAND=n mismatch: "
+        f"expected={expected_denali_off}, actual={denali_off}"
+    )
         
     ```
     assert denali_off == ["zte_sr1010_defconfig"], (
