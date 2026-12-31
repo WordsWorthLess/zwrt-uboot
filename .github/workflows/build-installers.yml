@@ -71,28 +71,117 @@ jobs:
       - name: Build static ARM64 installers
         env:
           BOARDS_INPUT: ${{ inputs.boards || 'g7615av5 sk_d840l' }}
+          CROSS_COMPILE: aarch64-linux-gnu-
+        shell: bash
         run: |
-          set -euxo pipefail
+          set -euo pipefail
+
           read -r -a SLUGS <<< "$BOARDS_INPUT"
+
           for slug in "${SLUGS[@]}"; do
             [[ "$slug" == *_probe ]] && continue
-            uimg="$(ls -1 out/${slug}-zx27913*-uboot*.uimg 2>/dev/null | head -n 1 || true)"
+
+            echo "=========================================="
+            echo "Building production installer: $slug"
+            echo "=========================================="
+
+            # Only match the production naming convention.
+            # Production:
+            #   <slug>-zx279133-uboot*.uimg
+            #
+            # PROBE-RO:
+            #   <slug>-zx279133-probe-ro-uboot*.uimg
+            #
+            # Never use a broad wildcard that matches both.
+
+            mapfile -t PROD_UIMGS < <(
+              find out -maxdepth 1 -type f \
+                -name "${slug}-zx27913*-uboot*.uimg" \
+                ! -name '*-probe-ro-*' \
+                | sort
+            )
+
+            if [[ "${#PROD_UIMGS[@]}" -ne 1 ]]; then
+              echo "ERROR: Expected exactly one production UIMG for $slug"
+              echo "Found: ${#PROD_UIMGS[@]}"
+              printf '%s\n' "${PROD_UIMGS[@]}"
+              exit 1
+            fi
+
+            uimg="${PROD_UIMGS[0]}"
+
+            if [[ "$(basename "$uimg")" == *"-probe-ro-"* ]]; then
+              echo "ERROR: PROBE-RO image cannot be used for production installer!"
+              exit 1
+            fi
+
             test -s "$uimg"
+
+            echo "Selected production UIMG:"
+            ls -lh "$uimg"
+            sha256sum "$uimg"
+
+            installer="out/zwrt-uboot-install-${slug}"
+
+            rm -f "$installer"
+
+            # Build installer from the verified production UIMG.
             bash tools/zwrt_zte/build_installer.sh \
               --board "$slug" \
+              --compat zte,133 \
               --cc "${CROSS_COMPILE}gcc" \
               "$uimg" \
-              "out/zwrt-uboot-install-${slug}"
-            file "out/zwrt-uboot-install-${slug}"
+              "$installer"
+
+            test -s "$installer"
+
+            echo "Installer generated:"
+            file "$installer"
+            ls -lh "$installer"
+
+            # Preserve the exact production UIMG used by the installer.
+            sha256sum "$uimg" "$installer"
           done
+
           (
             cd out
             shopt -s nullglob
             files=(*.uimg zwrt-uboot-install-* zwrt-bootctl-linux-arm64)
             sha256sum "${files[@]}" > SHA256SUMS.txt
           )
-          cat out/SHA256SUMS.txt
 
+          cat out/SHA256SUMS.txt
+      - name: Verify production UIMG selection
+        shell: bash
+        env:
+          BOARDS_INPUT: ${{ inputs.boards || 'g7615av5 sk_d840l' }}
+        run: |
+          set -euo pipefail
+
+          read -r -a SLUGS <<< "$BOARDS_INPUT"
+
+          for slug in "${SLUGS[@]}"; do
+            [[ "$slug" == *_probe ]] && continue
+
+            installer="out/zwrt-uboot-install-${slug}"
+
+            test -s "$installer"
+
+            # A production installer must never be generated
+            # from a PROBE-RO UIMG.
+            mapfile -t PROD_UIMGS < <(
+              find out -maxdepth 1 -type f \
+                -name "${slug}-zx27913*-uboot*.uimg" \
+                ! -name '*-probe-ro-*'
+            )
+
+            test "${#PROD_UIMGS[@]}" -eq 1
+
+            echo "PASS: $slug"
+            echo "Production UIMG: ${PROD_UIMGS[0]}"
+            echo "Installer: $installer"
+          done
+      
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
