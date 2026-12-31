@@ -535,9 +535,11 @@ def run_tests(uimg_paths: list):
     boards = manifest["boards"]
     
     expected_denali_off = sorted(
-        entry["prod_defconfig"]
-        for entry in boards
-        if entry.get("has_denali") == 0
+        {
+            entry["prod_defconfig"]
+            for entry in boards
+            if entry.get("has_denali") == 0
+        }
         | {"zte_sr1010_defconfig"}
     )
     expected_set = set(expected_denali_off)
