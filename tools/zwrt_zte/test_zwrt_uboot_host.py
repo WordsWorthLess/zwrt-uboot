@@ -531,9 +531,12 @@ def run_tests(uimg_paths: list):
     )
     with open(manifest_path, encoding="utf-8") as f:
         manifest = json.load(f)
+    
+    boards = manifest["boards"]
+    
     expected_denali_off = sorted(
         entry["prod_defconfig"]
-        for entry in manifest
+        for entry in boards
         if entry.get("has_denali") == 0
     )
     assert denali_off == expected_denali_off, (
