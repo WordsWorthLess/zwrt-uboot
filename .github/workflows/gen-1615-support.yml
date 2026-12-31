@@ -1,0 +1,51 @@
+
+name: Generate G1615 U-Boot Support
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3 \
+            gcc \
+            device-tree-compiler
+
+      - name: Check tools
+        run: |
+          python3 --version
+          cpp --version
+          dtc --version
+
+      - name: Generate board files
+        run: |
+          python3 tools/zwrt_zte/zwrt_dts_to_uboot.py \
+            --uboot-root .
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+          else
+            git commit -m "zte: add G1615 CMCC board support"
+            git push
+          fi
