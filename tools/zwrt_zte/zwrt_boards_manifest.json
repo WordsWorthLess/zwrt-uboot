@@ -8813,6 +8813,220 @@
           "is_ubi": false
         }
       ]
+    },
+    {
+      "slug": "g1615_cmcc",
+      "vendor": "zte",
+      "raw_model": "g1615-cmcc",
+      "openwrt_device": "zte_g1615_cmcc",
+      "is_probe_edition": 0,
+      "is_generic_probe": 0,
+      "target_name": "zte_g1615_cmcc",
+      "probe_target_name": "zte_g1615_cmcc_probe",
+      "prod_defconfig": "zte_g1615_cmcc_defconfig",
+      "probe_defconfig": "zte_g1615_cmcc_probe_defconfig",
+      "prod_uimg_stem": "g1615_cmcc-zx279133",
+      "probe_uimg_stem": "g1615_cmcc-zx279133-probe-ro",
+      "probe_banner_name": "g1615_cmcc ZX279133 [PROBE-RO]",
+      "probe_prompt": "G1615_CMCC-PROBE> ",
+      "covers_variants": [
+        "ZTE ZXHN G1615 CMCC",
+        "ZTE G1615 CMCC"
+      ],
+      "kconfig_sym": "ZWRT_BOARD_G1615_CMCC",
+      "dts_file": "zx279133-zte-g1615-cmcc.dts",
+      "dts_sha256": "f69850592cf11d86bd9dd175bf2f76be09690299e06970f7ae9b7d6b17b02e9c",
+      "uboot_dts_stem": "zx279133-zte-g1615-cmcc-uboot",
+      "model": "ZTE ZXHN G1615 CMCC",
+      "compatibles": [
+        "zte,g1615-cmcc",
+        "zte,zxhn-g1615-cmcc",
+        "zte,zx279133"
+      ],
+      "soc": "ZX279133",
+      "soc_tag": "zx279133",
+      "is_zx279132": 0,
+      "mtd1_size": 3145728,
+      "stock_env_size": 131072,
+      "nand_page_size": 2048,
+      "has_spifc": 1,
+      "has_denali": 0,
+      "ext_phy_mdio_bus": 0,
+      "ext_phy_addr": 1,
+      "has_ext_lan1": 1,
+      "has_ge_port0": 0,
+      "ge0_silk_lan": 1,
+      "bdinfo_vid": 57,
+      "banner_name": "g1615_cmcc ZX279133",
+      "prompt": "G1615_CMCC-UBoot> ",
+      "secmon_start": 2683764736,
+      "dram_top": 2684354560,
+      "lan1_mux_oe_gpio": -1,
+      "lan1_mux_sel_gpio": -1,
+      "lan1_mux_sel_val": 0,
+      "recovery_reset_only": 0,
+      "gephy_led_polar_inv": 0,
+      "sfc_cs_off": 44,
+      "sfc_cs_mask": 536870912,
+      "has_zx279201": 0,
+      "ssp0_cfg_default": 120,
+      "ssp0_has_p1_1": 1,
+      "primary_xmac": 0,
+      "primary_hw_port": 5,
+      "serdes_lane": 0,
+      "woe_ext_32b": 0,
+      "ge_silk_lan": [
+        2,
+        3,
+        4
+      ],
+      "phy_rst_gpio": 32,
+      "phy_rst_active_low": 1,
+      "phy_rst_release_only": 0,
+      "pad_cfg": [
+        [
+          88,
+          579217570
+        ],
+        [
+          108,
+          579479712
+        ]
+      ],
+      "led_is_sr": 0,
+      "sr_data_gpio": 23,
+      "sr_clk_gpio": 26,
+      "sr_latch_gpio": 27,
+      "sr_num_leds": 16,
+      "sr_has_map": 0,
+      "sr_role_bits": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "sr_named_leds": [],
+      "gpio_leds": [
+        {
+          "name": "power",
+          "gpio": 2,
+          "active_low": 1,
+          "default_on": 1,
+          "role": 0
+        },
+        {
+          "name": "pon",
+          "gpio": 6,
+          "active_low": 1,
+          "default_on": 0,
+          "role": 1
+        },
+        {
+          "name": "los",
+          "gpio": 5,
+          "active_low": 1,
+          "default_on": 0,
+          "role": 2
+        }
+      ],
+      "keys": [
+        {
+          "name": "reset",
+          "gpio": 0,
+          "active_low": 1,
+          "source": "zwrt-dts"
+        },
+        {
+          "name": "wps",
+          "gpio": 30,
+          "active_low": 1,
+          "source": "zwrt-dts"
+        }
+      ],
+      "reset_key_gpio": 0,
+      "reset_key_active_low": 1,
+      "fence_start": 24117248,
+      "fence_end": 268435456,
+      "ro_hole_start": 0,
+      "ro_hole_end": 0,
+      "ro_hole_count": 0,
+      "has_dts_tail_bbt": 0,
+      "def_kern_off": 24117248,
+      "def_kern_size": 16777216,
+      "def_ubi_off": 40894464,
+      "def_ubi_size": 227540992,
+      "bootmeta_off": 39845888,
+      "has_dedicated_bootmeta": 0,
+      "layout_name": "zwrt-g1615_cmcc-dts",
+      "user_parts": [
+        {
+          "name": "kernel",
+          "offset": 24117248,
+          "size": 16777216,
+          "dts_read_only": false,
+          "is_ubi": false
+        },
+        {
+          "name": "ubi",
+          "offset": 40894464,
+          "size": 227540992,
+          "dts_read_only": false,
+          "is_ubi": true
+        }
+      ],
+      "ro_parts": [
+        {
+          "name": "u-boot",
+          "offset": 0,
+          "size": 3145728,
+          "dts_read_only": true,
+          "is_ubi": false
+        },
+        {
+          "name": "others",
+          "offset": 3145728,
+          "size": 2097152,
+          "dts_read_only": true,
+          "is_ubi": false
+        },
+        {
+          "name": "parameter tags",
+          "offset": 5242880,
+          "size": 2097152,
+          "dts_read_only": true,
+          "is_ubi": false
+        },
+        {
+          "name": "wlan",
+          "offset": 7340032,
+          "size": 2097152,
+          "dts_read_only": true,
+          "is_ubi": false
+        },
+        {
+          "name": "usercfg",
+          "offset": 9437184,
+          "size": 8388608,
+          "dts_read_only": true,
+          "is_ubi": false
+        },
+        {
+          "name": "middle",
+          "offset": 17825792,
+          "size": 6291456,
+          "dts_read_only": true,
+          "is_ubi": false
+        }
+      ]
     }
   ],
   "per_board_probe_targets": [
@@ -9200,6 +9414,17 @@
       "is_zx279132": 0,
       "is_generic_probe": 0,
       "model": "ZTE ZXHN G7716V6 [Per-Board PROBE-RO]"
+    },
+    {
+      "slug": "g1615_cmcc_probe",
+      "board_slug": "g1615_cmcc",
+      "target_name": "zte_g1615_cmcc_probe",
+      "defconfig": "zte_g1615_cmcc_probe_defconfig",
+      "uimg_stem": "g1615_cmcc-zx279133-probe-ro",
+      "soc": "ZX279133",
+      "is_zx279132": 0,
+      "is_generic_probe": 0,
+      "model": "ZTE ZXHN G1615 CMCC [Per-Board PROBE-RO]"
     }
   ],
   "generic_probe_targets": [
@@ -9833,6 +10058,17 @@
       "is_zx279132": 0,
       "is_generic_probe": 0,
       "model": "ZTE ZXHN G7716V6 [Per-Board PROBE-RO]"
+    },
+    {
+      "slug": "g1615_cmcc_probe",
+      "board_slug": "g1615_cmcc",
+      "target_name": "zte_g1615_cmcc_probe",
+      "defconfig": "zte_g1615_cmcc_probe_defconfig",
+      "uimg_stem": "g1615_cmcc-zx279133-probe-ro",
+      "soc": "ZX279133",
+      "is_zx279132": 0,
+      "is_generic_probe": 0,
+      "model": "ZTE ZXHN G1615 CMCC [Per-Board PROBE-RO]"
     },
     {
       "slug": "zx279133_probe",

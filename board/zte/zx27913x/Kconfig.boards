@@ -110,6 +110,9 @@ config ZWRT_BOARD_G100
 config ZWRT_BOARD_G7716V6
 	bool "ZTE ZXHN G7716V6 (ZX279133, zx279133-zte-g7716v6.dts)"
 
+config ZWRT_BOARD_G1615_CMCC
+	bool "ZTE ZXHN G1615 CMCC (ZX279133, zx279133-zte-g1615-cmcc.dts)"
+
 config ZWRT_BOARD_ZX279133_PROBE
 	bool "ZTE ZX279133 Hardware Adaptation Probe (Read-Only) (ZX279133, zx279133.dtsi (probe-ro))"
 
