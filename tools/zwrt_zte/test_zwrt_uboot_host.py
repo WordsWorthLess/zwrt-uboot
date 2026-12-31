@@ -553,11 +553,11 @@ def run_tests(uimg_paths: list):
         f"expected={expected_denali_off}, actual={denali_off}"
     )
         
-    ```
+    '''
     assert denali_off == ["zte_sr1010_defconfig"], (
         f"Unexpected DENALI_NAND=n defconfigs: {denali_off}"
     )
-    ```
+    '''
     kcfg_txt = open(os.path.join(repo_root, "board/zte/zx27913x/Kconfig"), encoding="utf-8").read()
     gen_txt = open(os.path.join(repo_root, "tools/zwrt_zte/zwrt_dts_to_uboot.py"), encoding="utf-8").read()
     spifc_rule = "default y if (!ZWRT_BOARD_FXM6000 && !ZWRT_BOARD_DCMG150) || ZWRT_PROBE_EDITION"
